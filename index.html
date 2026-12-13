@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isa Abdulmajeed — Product Designer</title>
+<meta name="claude:search" content="A dark, interactive personal portfolio website for a product and UI/UX designer, with home, about, projects and case study pages. Visitors see impact figures, browse filterable projects shown as screenshot collages, open screens in a zoomable viewer and read case studies. Bold rounded headlines with an outlined echo, electric blue accents, a 3D character and scroll-triggered motion.">
+<meta name="description" content="Isa Abdulmajeed is a product designer crafting clean, research-backed interfaces for fintech, health, edtech and marketing products.">
+<meta property="og:title" content="Isa Abdulmajeed — Product Designer">
+<meta property="og:description" content="Clean, research-backed UI for web and mobile. Case studies: FCMB, Vet Konect, Peakycheck, Social Designs, Versity Edge.">
+<meta property="og:image" content="assets/fcmb-dashboard.webp">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c10;--bg2:#12141b;--ink:#f4f6fb;--mute:#a9aebd;--blue:#0c6bd8;--blue2:#3d8bff;--sky:#00b3ff;--card:#3771c8;--pink:#ba646d;--teal:#073e58;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+::selection{background:var(--blue);color:#fff}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px}
+
+/* progress + glow */
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--sky));z-index:100}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(12,107,216,.16),transparent 65%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s}
+@media(pointer:fine){#glow{opacity:1}}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.78);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+nav{display:flex;align-items:center;gap:24px;height:76px}
+.logo img{width:150px;transition:transform .3s}.logo:hover img{transform:rotate(-3deg) scale(1.04)}
+.links{display:flex;gap:40px;margin-inline:auto;font-size:19px}
+.links a{position:relative;text-decoration:none;padding:8px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .3s}
+.links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}
+.links a[aria-current]{color:var(--blue2)}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;padding:6px 12px;border:1px solid var(--line);border-radius:99px}
+.status i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.social{display:flex;gap:4px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;transition:background .2s,transform .2s}
+.social a:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.social svg{width:22px;height:22px}
+#menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer}
+#menu span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;transition:transform .3s,opacity .3s}
+header.open #menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+header.open #menu span:nth-child(2){opacity:0}
+header.open #menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s,background .25s,border-color .25s,box-shadow .25s;background:none}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(12,107,216,.35)}
+.btn.pri:hover{background:var(--blue2);box-shadow:0 14px 40px rgba(12,107,216,.5)}
+.btn.sec{border-color:rgba(255,255,255,.25)}
+.btn.sec:hover{border-color:var(--ink);background:rgba(255,255,255,.05)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* echo headline */
+.echo{position:relative;isolation:isolate;font-weight:900;line-height:1.08;letter-spacing:.01em;text-transform:uppercase;margin:0}
+.echo::before{content:attr(data-t);position:absolute;inset:0;transform:translate(-3px,-.17em);color:var(--bg);-webkit-text-stroke:1.5px var(--ink);z-index:-1;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.echo:hover::before{transform:translate(-6px,-.24em)}
+.echo .b{color:var(--blue)}
+.center{text-align:center}
+h2.echo{font-size:clamp(34px,5.2vw,68px)}
+.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:60ch}
+.center.lead{margin-inline:auto}
+
+/* decor */
+.rings{position:absolute;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+.rings::before,.rings::after{content:"";position:absolute;border-radius:50%;border:1px solid var(--line)}
+.rings::before{inset:12%}.rings::after{inset:-12%}
+.dot{position:absolute;border-radius:12px;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px;rotate:8deg}}
+.swoosh{position:absolute;pointer-events:none}
+.swoosh path{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.6s .4s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* views */
+.view{display:none}
+.view.on{display:block}
+section{position:relative;padding-block:clamp(56px,9vw,120px)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);align-items:center;gap:40px;padding-top:56px;min-height:min(88vh,780px)}
+.hero h1{font-size:clamp(36px,4.9vw,72px);white-space:nowrap}
+.hero h2{color:var(--blue);font-weight:800;font-size:clamp(24px,3.6vw,52px);margin:8px 0 18px;line-height:1.1}
+.hero p{font-size:clamp(18px,1.9vw,24px);line-height:1.6;max-width:34ch;margin:0 0 32px}
+.art{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:end;perspective:900px}
+.art .in3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
+.art .tile{position:absolute;inset:12% 2% 14% 8%;background:linear-gradient(145deg,#4a86e0,var(--card));border-radius:46px;transform:rotate(17deg) translateZ(-40px);box-shadow:0 30px 80px rgba(55,113,200,.35)}
+.art img{position:absolute;inset:0;width:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite;transform:translateZ(40px)}
+@keyframes float{50%{translate:0 -12px}}
+.badge{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:rgba(18,20,27,.85);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:bob 8s ease-in-out infinite;transform:translateZ(80px)}
+.badge b{font-size:22px;color:var(--sky)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.stat{padding:28px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(36px,4.4vw,60px);font-weight:900;line-height:1}
+.stat b em{font-style:normal;color:var(--blue2)}
+.stat>span{display:block;margin-top:10px;color:var(--mute);font-size:15px;line-height:1.4}
+.note{color:var(--mute);font-size:13px;margin-top:12px}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;gap:56px;width:max-content;animation:slide 32s linear infinite}
+.marq:hover div{animation-play-state:paused}
+.marq span{font-size:clamp(22px,2.6vw,34px);font-weight:900;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.55);display:flex;align-items:center;gap:56px}
+.marq span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* snippets */
+.snips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);margin-top:64px;align-items:center}
+.zoom{position:relative;padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%;border-radius:8px}
+.zoom img{border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);outline:2px solid rgba(0,140,255,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),outline-color .3s}
+.zoom:hover img{transform:translateY(-8px) scale(1.02);outline-color:var(--sky)}
+.zoom .cap{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:99px;background:rgba(11,12,16,.85);font-size:13px;font-weight:700;opacity:0;transform:translateY(8px);transition:.3s}
+.zoom:hover .cap,.zoom:focus-visible .cap{opacity:1;transform:none}
+.snips .tilt img{transform:rotate(6deg)}
+.snips .tilt:hover img{transform:rotate(2deg) scale(1.03)}
+
+/* expertise */
+.expert{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+.expert h2{font-size:clamp(30px,4.2vw,56px)}
+.expert p{font-size:clamp(19px,2vw,26px);line-height:1.55;margin:0}
+
+/* services */
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{position:relative;padding:32px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transition:transform .4s,border-color .4s,opacity .8s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(12,107,216,.22),transparent 60%);opacity:0;transition:opacity .4s}
+.card:hover{border-color:rgba(61,139,255,.5)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card svg{width:44px;height:44px;color:var(--sky);margin-bottom:20px}
+.card h3{font-size:24px;margin:0 0 10px;font-weight:800}
+.card p{margin:0;color:var(--mute)}
+
+/* roadmap */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:80px;text-align:center}
+.track{position:absolute;left:12.5%;right:12.5%;top:clamp(58px,5.6vw,83px);height:2px;background:var(--line)}
+.track i{position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--sky));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.step b{display:block;font-size:clamp(40px,4.4vw,64px);font-weight:900;line-height:1}
+.step .pin{display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);margin:20px auto 0;position:relative;z-index:1;transition:.4s}
+.step.lit .pin{background:var(--ink);border-color:var(--sky);box-shadow:0 0 0 6px rgba(0,179,255,.18)}
+.step h3{color:var(--blue2);font-size:clamp(22px,2.4vw,34px);margin:24px 0 10px;font-weight:800}
+.step p{margin:0 auto;max-width:28ch;font-size:clamp(15px,1.5vw,18px);color:var(--mute)}
+
+/* testimonial */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:72px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mosaic span{aspect-ratio:1;border-radius:16px;background:linear-gradient(var(--a,90deg),#55565c,rgba(85,86,92,0) 45%);transition:transform .6s}
+.mosaic:hover span{transform:scale(.94)}
+.mosaic span:nth-child(1){--a:90deg}.mosaic span:nth-child(2){--a:180deg}.mosaic span:nth-child(3){--a:225deg}
+.mosaic span:nth-child(4){--a:90deg}.mosaic span:nth-child(6){--a:270deg}
+.mosaic span:nth-child(7){--a:45deg}.mosaic span:nth-child(8){--a:0deg}.mosaic span:nth-child(9){--a:315deg}
+.mosaic img{aspect-ratio:1;object-fit:cover;border-radius:16px;width:100%;transition:transform .6s}
+.mosaic:hover img{transform:scale(1.08)}
+.qtop svg{width:68px;height:60px}
+.quote blockquote{margin:16px 0 0 clamp(0px,5vw,92px);font-size:clamp(18px,1.9vw,26px);font-weight:600;line-height:1.6}
+.quote cite{display:block;text-align:right;color:var(--blue2);font-style:normal;font-weight:800;font-size:clamp(17px,1.8vw,24px);margin-top:28px}
+
+/* cta */
+.cta{position:relative;margin-block:clamp(40px,6vw,80px);padding:clamp(40px,6vw,80px) clamp(20px,5vw,80px);border-radius:32px;background:linear-gradient(135deg,#0c3f8a,var(--blue) 55%,#1d8bff);overflow:hidden;text-align:center}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.18);width:520px;height:520px}
+.cta::before{left:-180px;top:-260px}.cta::after{right:-200px;bottom:-300px}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(32px,5vw,64px);font-weight:900;line-height:1.05;margin:0 0 16px}
+.cta p{font-size:clamp(17px,1.7vw,21px);max-width:46ch;margin:0 auto 32px;color:#dbe7ff}
+.cta .btns{justify-content:center}
+.cta .btn.pri{background:#fff;color:#0b2a5c;box-shadow:none}
+.cta .btn.pri:hover{background:#e7efff}
+.cta .btn.sec{border-color:rgba(255,255,255,.5)}
+#toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;z-index:300;opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+
+/* footer */
+footer{padding:40px 0 48px;border-top:1px solid var(--line)}
+.fbig{display:grid;place-items:center;padding:24px 0 48px}
+.fbig img{width:min(600px,80%);transition:transform .5s}
+.fbig img:hover{transform:rotate(-2deg) scale(1.03)}
+.frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:var(--mute);font-size:15px}
+.frow nav{height:auto;gap:24px;flex-wrap:wrap}
+.frow a{text-decoration:none}.frow a:hover{color:var(--ink)}
+#top{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;transition:.3s}
+#top:hover{background:var(--ink);color:var(--bg)}
+
+/* about */
+.ahero{display:grid;place-items:center;padding-top:72px}
+.blob{position:relative;width:min(460px,78vw);aspect-ratio:1.1}
+.blob .ring{position:absolute;inset:0 -2% 0 2%;border-radius:47% 53% 44% 56%/52% 46% 54% 48%;border:8px solid var(--pink);border-left-color:transparent;border-bottom-color:transparent;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50% 48% 42% 58%/56% 50% 50% 44%;animation:morph 10s ease-in-out infinite}
+@keyframes morph{50%{border-radius:44% 56% 52% 48%/48% 56% 44% 52%}}
+.intro{font-size:clamp(20px,2.3vw,32px);font-weight:700;text-align:center;max-width:46ch;margin:96px auto 0;line-height:1.5}
+.intro em{font-style:normal;color:var(--blue2)}
+.tl{margin-top:64px;margin-left:10px;border-left:2px solid var(--line);padding-left:32px;display:grid;gap:40px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-43px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--blue2)}
+.job:first-child::before{background:var(--blue2);box-shadow:0 0 0 6px rgba(61,139,255,.2)}
+.job .when{color:var(--sky);font-weight:800;font-size:14px}
+.job h3{font-size:clamp(22px,2.4vw,30px);margin:4px 0 2px;font-weight:800}
+.job .role{color:var(--mute);margin:0 0 12px}
+.job ul{margin:0;padding-left:1.2em;color:#d7dae3;max-width:70ch}
+.job a{color:var(--blue2);font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 80px}
+.cols h3{font-size:clamp(22px,2.2vw,30px);font-weight:800;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.chips li{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);font-weight:700;transition:.25s}
+.chips li:hover{border-color:var(--blue2);color:var(--blue2);transform:translateY(-3px)}
+
+/* projects */
+.ptitle{font-size:clamp(52px,7vw,96px);text-transform:none}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.filters button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:800;transition:.25s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(48px,7vw,96px)}
+.proj[hidden]{display:none}
+.proj.flip>.txt{order:2}
+.num{font-size:15px;font-weight:800;color:var(--sky)}
+.proj h3{font-size:clamp(28px,3.2vw,44px);font-weight:900;text-transform:uppercase;margin:8px 0 16px;line-height:1.05}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tags span{padding:5px 12px;border-radius:99px;background:rgba(61,139,255,.12);color:#9cc3ff;font-size:13px;font-weight:800}
+.proj p{font-size:clamp(17px,1.7vw,21px);line-height:1.6;margin:0 0 28px;color:#d7dae3}
+.collage{position:relative;display:block;aspect-ratio:var(--ar,5/4);cursor:pointer}
+.collage img{position:absolute;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.55);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.collage:hover img:nth-child(1){transform:translate(4%,-4%) rotate(2deg)}
+.collage:hover img:nth-child(2){transform:scale(1.05)}
+.collage:hover img:nth-child(3){transform:translate(-4%,4%) rotate(-2deg)}
+
+/* case study */
+.case-hero{padding-top:56px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);font-weight:700;min-height:44px}
+.back:hover{color:var(--ink)}
+.case-hero h1{font-size:clamp(44px,7vw,96px);margin:16px 0 20px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:28px 0;border-block:1px solid var(--line);margin:40px 0}
+.meta dt{color:var(--mute);font-size:14px;font-weight:700}
+.meta dd{margin:4px 0 0;font-weight:800;font-size:18px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;padding-block:48px;border-bottom:1px solid var(--line)}
+.cgrid h2{font-size:clamp(24px,2.6vw,34px);margin:0;font-weight:900}
+.cgrid p,.cgrid li{color:#d7dae3;font-size:clamp(17px,1.6vw,20px)}
+.cgrid p{margin:0 0 12px}
+.cgrid ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:48px}
+.gal>div:first-child:nth-last-child(odd){grid-column:1/-1}
+.nextp{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:56px 0 0;text-decoration:none}
+.nextp b{display:block;font-size:clamp(32px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:1;transition:color .3s}
+.nextp:hover b{color:var(--blue2)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:250;background:rgba(5,6,9,.94);display:none;place-items:center;padding:72px 80px 88px}
+#lb.on{display:grid;animation:lbin .3s ease}
+@keyframes lbin{from{opacity:0}}
+#lb img{max-height:calc(100vh - 160px);max-width:100%;width:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(18,20,27,.8);cursor:pointer;font-size:20px}
+#lb button:hover{background:var(--ink);color:var(--bg)}
+#lbx{top:16px;right:16px}#lbp{left:16px;top:50%;translate:0 -50%}#lbn{right:16px;top:50%;translate:0 -50%}
+#lbc{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:var(--mute);font-weight:700}
+
+@media(max-width:1100px){.status{display:none}.links{gap:28px}}
+@media(max-width:860px){
+  #menu{display:block}
+  .links{position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px 24px 20px;background:rgba(11,12,16,.97);border-bottom:1px solid var(--line);font-size:22px;font-weight:800;display:none}
+  .links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  header.open .links{display:flex}
+  .social{margin-left:auto}.social a{width:40px;height:40px}
+  .logo img{width:120px}
+  .hero,.expert,.story,.proj,.cols,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0}.hero h1{white-space:normal}.hero .dot.pk,.hero>.dot{display:none}
+  .art{justify-self:center;max-width:420px}
+  .stats,.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .serv{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}.track{display:none}
+  .proj.flip>.txt{order:0}
+  .snips,.gal{grid-template-columns:minmax(0,1fr)}
+  #lb{padding:64px 12px 80px}#lbp,#lbn{top:auto;bottom:16px;translate:none}
+}
+@media(max-width:520px){.social a[data-social]{display:none}.badge{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.swoosh path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="bar"></div><div id="glow" aria-hidden="true"></div>
+<header id="hdr">
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#home" aria-label="Peakydesigns home"><img src="assets/logo.webp" alt="Peakydesigns" width="400" height="57"></a>
+    <div class="links" id="links">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#about" data-v="about">About me</a>
+      <a href="#projects" data-v="projects">My Projects</a>
+      <a href="#contact" data-v="contact">Contact</a>
+    </div>
+    <span class="status"><i></i>Open to senior UI roles</span>
+    <div class="social">
+      <a href="mailto:abdulmajeedisa7@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path fill="#4285f4" d="M2 6.5V18a1.5 1.5 0 0 0 1.5 1.5H6v-9z"/><path fill="#34a853" d="M18 19.5h2.5A1.5 1.5 0 0 0 22 18V6.5l-4 4z"/><path fill="#fbbc04" d="M18 6v4.5l4-3.9V6c0-1.4-1.6-2.1-2.6-1.3z"/><path fill="#ea4335" d="M6 10.5V6l6 4.5L18 6v4.5l-6 4.5z"/><path fill="#c5221f" d="M2 6.6l4 3.9V6L4.6 4.7C3.6 3.9 2 4.6 2 6z"/></svg></a>
+      <a href="#" data-social="x" aria-label="X (Twitter)"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a href="https://www.linkedin.com/in/abdulmajeed-isa-uiuxdesigner/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M5.3 9.3h2.8V19H5.3zM6.7 5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm3.2 4.3h2.7v1.3c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 1.9 3.5 4.4V19h-2.8v-4.8c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19H9.9z"/></svg></a>
+      <a href="#" data-social="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg></a>
+    </div>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ============ HOME ============ -->
+<div class="view" id="v-home">
+  <section class="wrap hero">
+    <div class="rings" style="width:420px;height:420px;left:-8%;top:44%"></div>
+    <span class="dot pk" style="width:34px;height:34px;border-radius:50%;background:var(--teal);left:-2.5%;top:24%"></span>
+    <div style="position:relative">
+      <h1 class="echo rv" data-t="Product designer">Product designer</h1>
+      <h2 class="rv" style="--d:.1s">NEW AGE UI/UX DESIGNS</h2>
+      <p class="rv" style="--d:.2s">I design clean, modern interfaces backed by research and usability principles — for fintech, health, edtech and marketing products that are intuitive, engaging, and built to scale.</p>
+      <div class="btns rv" style="--d:.3s">
+        <a class="btn pri" href="#projects">View my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn sec" href="#contact">Let’s talk</a>
+      </div>
+      <span class="dot pk" style="width:36px;height:36px;background:var(--pink);right:6%;bottom:30%"></span>
+    </div>
+    <div class="art rv" style="--d:.2s" id="art">
+      <div class="in3d" id="art3d">
+        <span class="dot" style="width:44px;height:34px;background:var(--sky);left:6%;top:0"></span>
+        <div class="tile"></div>
+        <img src="assets/hero-3d.webp" alt="3D illustration of a designer sitting cross-legged with a laptop" width="736" height="736">
+        <div class="badge" style="left:-6%;top:22%"><b>30%</b>fewer user errors</div>
+        <div class="badge" style="right:-4%;bottom:22%;animation-delay:-3s"><b>5+</b>years designing</div>
+      </div>
+      <svg class="swoosh" viewBox="0 0 380 110" style="width:70%;right:-6%;bottom:-4%"><path d="M4 66c70 40 160 46 220-6 50-44 110-54 150-36" fill="none" stroke="var(--sky)" stroke-width="26" stroke-linecap="round"/></svg>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="stats rv" id="stats"></div>
+    <p class="note">Figures from usability testing and product analytics across my projects.</p>
+  </section>
+
+  <div class="marq" aria-label="Brands I have designed for"><div id="marq"></div></div>
+
+  <section class="wrap">
+    <h2 class="echo center rv" data-t="Design snippet">Design snippet</h2>
+    <p class="lead center rv">A peek at the FCMB customer management system. Click any screen to take a closer look.</p>
+    <div class="snips" id="snips"></div>
+  </section>
+
+  <section class="wrap expert">
+    <h2 class="echo rv" data-t="Design expertise to transform ideas into impactful products"><span class="b">Design expertise</span> to transform ideas into impactful products</h2>
+    <p class="rv" style="--d:.15s">By understanding clients’ ideas, goals, and vision, I craft user-focused interfaces that turn concepts into meaningful digital products.</p>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="serv" id="serv"></div>
+  </section>
+
+  <section class="wrap" id="road">
+    <h2 class="echo center rv" data-t="Roadmap to impeccable results">Roadmap to impeccable results</h2>
+    <div class="steps" id="steps"><div class="track"><i id="trackfill"></i></div></div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="echo center rv" data-t="Stories from clients">Stories from clients</h2>
+    <div class="story">
+      <div class="mosaic rv" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <img src="assets/isa-testimonial.webp" alt="" width="960" height="1280" loading="lazy">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <figure class="quote rv" style="margin:0;--d:.15s">
+        <div class="qtop"><svg viewBox="0 0 68 60" aria-hidden="true"><path fill="#fff" d="M0 60V34C0 14 8 3 26 0l3 8C20 11 16 17 16 26h12v34zm38 0V34c0-20 8-31 26-34l3 8c-9 3-13 9-13 18h12v34z"/></svg></div>
+        <blockquote>Isa is a seasoned UI/UX designer who has consistently demonstrated exceptional expertise, insight, and skill. Time and again, he has translated complex ideas and subtle vision details into stunning, user-centered designs. His work not only looks impressive—it delivers real results, driving high engagement and outstanding conversion rates.</blockquote>
+        <cite>~CEO VET KONECT</cite>
+      </figure>
+    </div>
+  </section>
+  <div class="wrap" data-cta></div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="view" id="v-about">
+  <section class="wrap ahero">
+    <div class="rings" style="width:440px;height:440px;left:-14%;top:24%"></div>
+    <div class="rings" style="width:440px;height:440px;right:-10%;top:4%"></div>
+    <span class="dot" style="width:40px;height:30px;background:var(--sky);left:40%;top:52px"></span>
+    <span class="dot" style="width:36px;height:36px;background:var(--pink);left:22%;top:420px;animation-delay:-2s"></span>
+    <div class="blob rv">
+      <div class="ring"></div>
+      <img src="assets/isa-portrait.webp" alt="Portrait of Isa Abdulmajeed, arms crossed, outside a university building" width="479" height="523">
+      <svg class="swoosh" viewBox="0 0 380 110" style="width:78%;right:-24%;bottom:-24%"><path d="M4 66c70 40 160 46 220-6 50-44 110-54 150-36" fill="none" stroke="var(--sky)" stroke-width="26" stroke-linecap="round"/></svg>
+    </div>
+    <p class="intro rv">I’m Abdulmajeed Isa, a UI/UX designer with the skills, knowledge, and expertise to craft <em>intuitive, user-centered digital experiences</em> that are both visually compelling and highly effective.</p>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <h2 class="echo rv" data-t="Experience">Experience</h2>
+    <div class="tl" id="tl"></div>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <div class="cols">
+      <div class="rv"><h3>Technical skills</h3><ul class="chips" id="skills"></ul></div>
+      <div class="rv" style="--d:.1s"><h3>Fun-fact about me</h3><ul class="chips" id="fun"></ul></div>
+    </div>
+    <div class="btns rv" style="margin-top:48px"><a class="btn sec" href="assets/Isa-Abdulmajeed-CV.pdf" target="_blank" rel="noopener">Download my CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a></div>
+  </section>
+  <div class="wrap" data-cta></div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<div class="view" id="v-projects">
+  <section class="wrap" style="padding-bottom:0">
+    <div class="rings" style="width:420px;height:420px;left:-12%;top:60%"></div>
+    <h1 class="echo center ptitle rv" data-t="My Projects">My Projects</h1>
+    <p class="lead center rv">Five products across fintech, animal health, HR tech, marketing and education.</p>
+    <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
+  </section>
+  <div class="wrap" id="plist"></div>
+  <div class="wrap" data-cta></div>
+</div>
+
+<!-- ============ CASE STUDY ============ -->
+<div class="view" id="v-case"><div class="wrap" id="case"></div><div class="wrap" data-cta></div></div>
+
+<!-- ============ CONTACT ============ -->
+<div class="view" id="v-contact">
+  <section class="wrap" style="padding-bottom:0">
+    <h1 class="echo center ptitle rv" data-t="Contact">Contact</h1>
+    <p class="lead center rv">Hiring for a senior UI role, or have a product that needs a sharper interface? Reach out any way you like.</p>
+  </section>
+  <div class="wrap" data-cta></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbig"><img src="assets/logo-full.webp" alt="Peakydesigns" width="1400" height="382" loading="lazy"></div>
+    <div class="frow">
+      <span>© <span id="yr"></span> Isa Abdulmajeed · Lagos, Nigeria</span>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/abdulmajeed-isa-uiuxdesigner/" target="_blank" rel="noopener">LinkedIn</a><a href="assets/Isa-Abdulmajeed-CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+      <button id="top" aria-label="Back to top">↑</button>
+    </div>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screen viewer">
+  <img id="lbi" alt="">
+  <button id="lbx" aria-label="Close">✕</button>
+  <button id="lbp" aria-label="Previous screen">←</button>
+  <button id="lbn" aria-label="Next screen">→</button>
+  <div id="lbc"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const EMAIL='abdulmajeedisa7@gmail.com', PHONE='+2348127111398';
+
+/* ---------- content ---------- */
+const stats=[[30,'%','Fewer user errors after redesigns'],[25,'%','Increase in user engagement'],[25,'%','Usability score lift (15–25%)'],[5,'+','Years designing web & mobile products']];
+const brands=['Vet Konect','FCMB','Peakycheck','Social Designs','Versity Edge'];
+const services=[
+  ['UI & visual design','Pixel-precise, accessible interfaces with clear hierarchy and consistent components across web and mobile.','<path d="M3 5h18v12H3zM8 21h8M12 17v4"/>'],
+  ['Research & usability','User research and usability testing that turn assumptions into evidence and guide every design decision.','<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'],
+  ['Design systems & prototypes','Reusable components, flows and interactive prototypes that keep teams fast and handoff smooth.','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>']
+];
+const steps=[
+  ['01','Reach out','We talk through your ideas, goals and vision, agree on what success looks like, and draw a roadmap.'],
+  ['02','Research','I study your users, niche and competitors to find the gaps, opportunities and risks worth designing for.'],
+  ['03','Craft & Test','I design user-centric flows and interfaces, then test them with real users to refine with purpose and precision.'],
+  ['04','Results','You get a polished, validated experience ready for development, and your vision becomes reality.']
+];
+const jobs=[
+  ['March 2022 — Present','Vet Konect','Senior UI/UX Designer · Benue, Nigeria',['Designed web and mobile interfaces focused on usability, accessibility and visual consistency.','Created and refined wireframes and interactive prototypes from user feedback and stakeholder requirements.','Ran usability testing to find issues and propose data-driven design solutions.'],'vetkonect'],
+  ['September — November 2025','FCMB','UI/UX Designer · Remote contract',['Designed a proposed customer management system to securely store and manage customer records.','Built user flows, wireframes and high-fidelity UI for efficient customer support operations.'],'fcmb'],
+  ['March — May 2025','Social Designs','UI/UX Designer · Remote contract',['Designed a platform for administrators and brand ambassadors to manage campaigns and track performance.','Focused on clear information architecture to improve task efficiency and navigation.'],'social-designs'],
+  ['April 2023 — May 2024','Versity Edge','UI/UX Designer · Oyo, Nigeria',['Designed an educational platform guiding students through the tertiary admission process.','Conducted user research to improve onboarding and navigation.'],'versity-edge']
+];
+const skills=['User Research','Usability Testing','UI Design','Design Systems','Wireframing','Prototyping','Responsive Web Design','Mobile App Design','Figma','Functional Testing','Problem Solving'];
+const fun=['Sightseeing','Travelling','Anime','Basketball','Video games'];
+
+const projects=[
+  {id:'fcmb',name:'FCMB',tags:['Fintech','Dashboard'],ar:'5/4',
+   sum:'A proposed customer management system for FCMB, designed to securely store customer records and help support teams respond faster.',
+   role:'UI/UX Designer',when:'Sep — Nov 2025',plat:'Web app',type:'Contract',
+   link:['View Figma prototype','https://www.figma.com/proto/XxS9rG4ylpsQexnWTEyE6k/FCMB?node-id=58-166&p=f&t=989nyDO1P9tblfnx-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=58%3A166'],
+   chal:['Customer support teams needed one secure place to find customer records, track issues and see every past interaction, without jumping between tools.'],
+   did:['Mapped user flows for agents handling calls, chats and tickets.','Designed a ticket board grouped by status (open, in progress, on hold, closed) so agents can triage at a glance.','Built a client profile that brings calls, interactions and tickets into one view, with quick actions.','Added system logs and agent views to support accountability and data-security awareness.'],
+   imgs:[['fcmb-agents','Agents list',44,0,56],['fcmb-tickets','Ticket board',16,26,60],['fcmb-client-profile','Client profile',0,58,52]],
+   gal:[['fcmb-dashboard','Dashboard overview'],['fcmb-tickets','Ticket board by status'],['fcmb-client-profile','Client profile'],['fcmb-system-logs','System logs'],['fcmb-agents','Agents']]},
+  {id:'vetkonect',name:'Vet Konect',tags:['Health','Website','Mobile'],ar:'5/4',
+   sum:'A digital animal health company giving livestock farmers and pet owners across Africa access to animal care and social protection from their phones.',
+   role:'Senior UI/UX Designer',when:'2022 — Present',plat:'Web & mobile',type:'Full-time',
+   link:['Visit vetkonect.com','https://vetkonect.com'],
+   chal:['Farmers and pet owners, many far from a clinic, needed a simple way to find vets, products and trusted animal health information on mobile.'],
+   did:['Designed a landing experience centred on location search to find a nearby vet quickly.','Created vet discovery cards showing availability and ratings to build trust.','Designed store product pages with clear pricing, details and reviews.','Ran usability testing and iterated on flows with stakeholder and user feedback.'],
+   imgs:[['vetkonect-product','Product detail page',0,0,40],['vetkonect-home','Landing page with vet search',12,8,54],['vetkonect-about','About page with key stats',42,48,52]],
+   gal:[['vetkonect-home','Landing page with vet search'],['vetkonect-about','About Vet Konect'],['vetkonect-product','Product detail page']]},
+  {id:'peakycheck',name:'Peakycheck',tags:['HR tech','Website'],ar:'1/1',
+   sum:'A modern background screening platform that helps businesses make safer, more confident hiring decisions with checks tailored to each industry.',
+   role:'Product Designer',when:'Personal project',plat:'Website',type:'Concept',
+   link:['View Figma file','https://www.figma.com/design/3UVJKRX79M4YzMPvu8WUPX/Peakycheck?node-id=0-1&t=d3GfrFbYVittm0Ud-1'],
+   chal:['Background checks feel complex and opaque. Hiring teams need to quickly understand which checks fit their industry, and trust the result.'],
+   did:['Structured the site around industries, so each audience lands on checks tailored to them.','Designed service pages, such as employment credit reports, that explain value before asking for commitment.','Used a calm, trustworthy green palette and strong photography to signal security.'],
+   imgs:[['peakycheck-tech','Technology industry page',40,0,60],['peakycheck-credit','Employment credit reports page',0,40,56]],
+   gal:[['peakycheck-tech','Background checks for tech companies'],['peakycheck-credit','Employment credit reports']]},
+  {id:'social-designs',name:'Social Designs',tags:['Marketing','Dashboard'],ar:'5/4',
+   sum:'A platform for administrators and brand ambassadors to manage campaigns, track records and drive meaningful social engagement.',
+   role:'UI/UX Designer',when:'Mar — May 2025',plat:'Web app',type:'Contract',
+   link:['View Figma file','https://www.figma.com/design/ilGWqGYfpBZ2RI4Vmx8maE/Social-design---Personal?node-id=0-1&p=f&t=pQXgMBt4argH1AJC-0'],
+   chal:['Admins and ambassadors needed one place to run campaigns, follow performance and stay in touch, instead of scattered tools.'],
+   did:['Designed role-based dashboards for admins and brand ambassadors.','Created campaign management flows with running campaigns and total campaign tables.','Focused on clear information architecture to improve task efficiency and navigation.'],
+   imgs:[['social-admin','Admin overview',0,0,60],['social-campaign','Campaign management',4,16,64],['social-testimonials','Testimonials section',38,56,58]],
+   gal:[['social-campaign','Ambassador dashboard'],['social-admin','Admin overview'],['social-testimonials','Testimonials']]},
+  {id:'versity-edge',name:'Versity Edge',tags:['EdTech','Dashboard','Website'],ar:'5/4',
+   sum:'An educational platform that guides students through every step of getting into a tertiary institution, until admission is secured.',
+   role:'UI/UX Designer',when:'Apr 2023 — May 2024',plat:'Web platform',type:'Full-time',
+   link:['View Figma file','https://www.figma.com/design/drERRKqforHcMUS5FnmGEN/Versityedge-Personal?node-id=0-1&t=wjfTGnRrAFO1KTkL-1'],
+   chal:['The admission journey is long, stressful and confusing. Students needed one guided place to prepare, practise and stay on track.'],
+   did:['Conducted user research to understand student needs and pain points.','Designed a student dashboard with mock exams, upcoming classes and quick actions.','Added a countdown and waitlist to keep students motivated and informed.','Designed events and webinar pages plus easy access to support.'],
+   imgs:[['versity-subjects','Subjects and countdown',62,0,38],['versity-dashboard','Student dashboard',34,16,38],['versity-events','Events and webinars',4,44,40]],
+   gal:[['versity-dashboard','Student dashboard'],['versity-subjects','Subjects and countdown'],['versity-events','Events and webinars']]}
+];
+
+/* ---------- render ---------- */
+$('#stats').innerHTML=stats.map(([n,s,l])=>`<div class="stat"><b><span data-n="${n}">0</span><em>${s}</em></b><span>${l}</span></div>`).join('');
+$('#marq').innerHTML=[...brands,...brands,...brands,...brands].map(b=>`<span>${b}</span>`).join('');
+const shot=(f,a,cls='')=>`<button class="zoom ${cls}" data-src="assets/${f}.webp" data-cap="${a}" aria-label="Enlarge: ${a}"><img src="assets/${f}.webp" alt="${a}" loading="lazy"><span class="cap">${a}</span></button>`;
+$('#snips').innerHTML=[['fcmb-dashboard','Dashboard overview'],['fcmb-tickets','Ticket board','tilt'],['fcmb-client-profile','Client profile'],['fcmb-system-logs','System logs']].map(([f,a,c],i)=>`<div class="rv" style="--d:${i%2*.12}s">${shot(f,a,c)}</div>`).join('');
+$('#serv').innerHTML=services.map(([h,p,ic],i)=>`<div class="card rv" style="--d:${i*.1}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('#steps').insertAdjacentHTML('beforeend',steps.map(([n,h,p],i)=>`<div class="step rv" style="--d:${i*.12}s"><b>${n}</b><span class="pin"></span><h3>${h}</h3><p>${p}</p></div>`).join(''));
+$('#tl').innerHTML=jobs.map(([w,c,r,b,id])=>`<div class="job rv"><span class="when">${w}</span><h3>${c}</h3><p class="role">${r}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:12px 0 0"><a href="#${id}">See the case study →</a></p></div>`).join('');
+$('#skills').innerHTML=skills.map(s=>`<li>${s}</li>`).join('');
+$('#fun').innerHTML=fun.map(s=>`<li>${s}</li>`).join('');
+
+const ctaHTML=`<div class="cta rv"><h2>Let’s build something people love to use.</h2><p>Open to senior UI designer roles and select freelance projects. Tell me about your product.</p>
+<div class="btns"><a class="btn pri" href="mailto:${EMAIL}">Email me ${arrow}</a><button class="btn sec" data-copy="${EMAIL}">Copy email</button><a class="btn sec" href="https://wa.me/${PHONE.slice(1)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn sec" href="https://www.linkedin.com/in/abdulmajeed-isa-uiuxdesigner/" target="_blank" rel="noopener">LinkedIn</a></div>
+<p style="margin:28px auto 0;font-size:16px">${EMAIL} · ${PHONE}</p></div>`;
+$$('[data-cta]').forEach(el=>el.innerHTML=ctaHTML);
+
+const filters=['All','Dashboard','Website','Mobile'];
+$('#filters').innerHTML=filters.map((f,i)=>`<button aria-pressed="${i===0}" data-f="${f}">${f}</button>`).join('');
+$('#plist').innerHTML=projects.map((p,i)=>`
+  <article class="proj${i%2?' flip':''}" data-tags="${p.tags.join(',')}">
+    <div class="txt rv"><span class="num">0${i+1} / 0${projects.length}</span><h3>${p.name}</h3>
+      <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}<span>${p.when}</span></div>
+      <p>${p.sum}</p>
+      <div class="btns"><a class="btn pri" href="#${p.id}">Read case study ${arrow}</a><a class="btn sec" href="${p.link[1]}" target="_blank" rel="noopener">${p.link[0]}</a></div></div>
+    <a class="collage rv" href="#${p.id}" style="--ar:${p.ar};--d:.12s" aria-label="Open ${p.name} case study">${p.imgs.map(([f,a,l,t,w],j)=>`<img src="assets/${f}.webp" alt="${a}" loading="lazy" style="left:${l}%;top:${t}%;width:${w}%;z-index:${j+1}">`).join('')}</a>
+  </article>`).join('');
+
+function renderCase(p){
+  const i=projects.indexOf(p), n=projects[(i+1)%projects.length];
+  $('#case').innerHTML=`
+  <section class="case-hero" style="padding-bottom:0">
+    <a class="back" href="#projects">← All projects</a>
+    <h1 class="echo rv" data-t="${p.name}">${p.name}</h1>
+    <div class="tags rv">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <p class="lead rv" style="font-size:clamp(19px,2vw,26px);color:#d7dae3">${p.sum}</p>
+    <dl class="meta rv"><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Timeline</dt><dd>${p.when}</dd></div><div><dt>Platform</dt><dd>${p.plat}</dd></div><div><dt>Engagement</dt><dd>${p.type}</dd></div></dl>
+    <div class="rv">${shot(p.gal[0][0],p.gal[0][1])}</div>
+  </section>
+  <div class="cgrid rv"><h2>The challenge</h2><div>${p.chal.map(x=>`<p>${x}</p>`).join('')}</div></div>
+  <div class="cgrid rv"><h2>What I did</h2><ul>${p.did.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <section style="padding-top:48px;padding-bottom:0"><h2 class="echo rv" data-t="Key screens" style="font-size:clamp(30px,4vw,52px)">Key screens</h2>
+    <div class="gal">${p.gal.slice(1).map(([f,a])=>`<div class="rv">${shot(f,a)}</div>`).join('')}</div>
+    <div class="btns rv" style="margin-top:40px"><a class="btn pri" href="${p.link[1]}" target="_blank" rel="noopener">${p.link[0]} ${arrow}</a></div>
+  </section>
+  <a class="nextp rv" href="#${n.id}"><span><span class="num">Next project</span><b>${n.name}</b></span><span class="btn sec">View ${arrow}</span></a>`;
+}
+
+/* ---------- reveal + counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(count)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+function observe(){$$('.view.on .rv:not(.in)').forEach(el=>io.observe(el))}
+function count(el){const end=+el.dataset.n,t0=performance.now(),d=1400;
+  const tick=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(end*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+/* ---------- routing ---------- */
+const views=['home','about','projects','contact'];
+let firstRoute=true;
+function route(){
+  const h=location.hash.slice(1), p=projects.find(x=>x.id===h);
+  const v=p?'case':views.includes(h)?h:'home';
+  if(p) renderCase(p);
+  $$('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+v));
+  $$('.links a').forEach(a=>a.dataset.v===(p?'projects':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#hdr').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+  document.title=(p?p.name+' case study — ':v==='home'?'':v[0].toUpperCase()+v.slice(1)+' — ')+'Isa Abdulmajeed, Product Designer';
+  if(!firstRoute) window.scrollTo({top:0,behavior:'instant'});
+  firstRoute=false;
+  observe();onScroll();
+}
+
+/* ---------- scroll effects ---------- */
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $('#bar').style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  $('#hdr').classList.toggle('scrolled',scrollY>8);
+  const road=$('#road');
+  if(road.offsetParent){const r=road.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height*.8)));
+    $('#trackfill').style.setProperty('--p',p);$$('.step').forEach((s,i)=>s.classList.toggle('lit',p>=i/3-.02))}
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- pointer effects ---------- */
+const glow=$('#glow'), art=$('#art'), a3=$('#art3d');
+addEventListener('pointermove',e=>{
+  glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  const c=e.target.closest&&e.target.closest('.card');
+  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}
+},{passive:true});
+art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  a3.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`});
+art.addEventListener('pointerleave',()=>a3.style.transform='');
+
+/* ---------- filters ---------- */
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;$$('.proj').forEach(p=>p.hidden=!(f==='All'||p.dataset.tags.split(',').includes(f)));observe()});
+
+/* ---------- lightbox ---------- */
+let set=[],cur=0,lastFocus=null;
+const lb=$('#lb');
+function show(){const z=set[cur];$('#lbi').src=z.dataset.src;$('#lbi').alt=z.dataset.cap;$('#lbc').textContent=`${z.dataset.cap} · ${cur+1} / ${set.length}`}
+function openLb(z){const all=[...z.closest('.view').querySelectorAll('.zoom')];
+  set=all.filter((x,i)=>all.findIndex(y=>y.dataset.src===x.dataset.src)===i);
+  cur=Math.max(0,set.findIndex(x=>x.dataset.src===z.dataset.src));lastFocus=z;show();lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus()}
+function closeLb(){lb.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+const go=d=>{cur=(cur+d+set.length)%set.length;show()};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+
+document.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom');if(z){openLb(z);return}
+  const c=e.target.closest('[data-copy]');
+  if(c){try{navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('Email copied — talk soon!'),()=>toast(c.dataset.copy))}catch(_){toast(c.dataset.copy)}}
+  const s=e.target.closest('[data-social]');if(s&&s.getAttribute('href')==='#'){e.preventDefault();toast('Link coming soon')}
+});
+$('#lbx').onclick=closeLb;$('#lbp').onclick=()=>go(-1);$('#lbn').onclick=()=>go(1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+
+/* ---------- misc ---------- */
+$('#menu').onclick=()=>{const o=$('#hdr').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('#yr').textContent=new Date().getFullYear();
+
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
