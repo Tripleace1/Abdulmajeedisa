@@ -1,6 +1,8 @@
 # Isa Abdulmajeed — Product Designer Portfolio
 
-Personal portfolio site for Isa Abdulmajeed (Peakydesigns). It is a static site made of one HTML file and its images, with no build step or dependencies.
+Personal portfolio site for Isa Abdulmajeed (Peakydesigns).
+
+**Live:** https://isaabdulmajeed.netlify.app (hosted on Netlify) It is a static site made of one HTML file and its images, with no build step or dependencies.
 
 ## Pages
 
@@ -44,6 +46,8 @@ python3 -m http.server 8000
 ```
 
 ## Deploy (free)
+
+**Current host:** Netlify project `isaabdulmajeed`. To redeploy from this folder, run `netlify deploy --prod --dir .`, or connect the GitHub repo in Netlify so every push deploys automatically. If you change the domain, update the `og:url`, `og:image` and `canonical` tags in `index.html`.
 
 **GitHub Pages:** go to *Settings → Pages*, set *Source* to `Deploy from a branch`, choose `main` and `/ (root)`, then save. The site goes live at `https://<username>.github.io/AbdulmajeedIsa/`.
 
