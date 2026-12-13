@@ -45,7 +45,7 @@ python3 -m http.server 8000
 
 ## Deploy (free)
 
-**GitHub Pages:** go to *Settings → Pages*, set *Source* to `Deploy from a branch`, choose `main` and `/ (root)`, then save. The site goes live at `https://<username>.github.io/IsaAbdulmajeed/`.
+**GitHub Pages:** go to *Settings → Pages*, set *Source* to `Deploy from a branch`, choose `main` and `/ (root)`, then save. The site goes live at `https://<username>.github.io/AbdulmajeedIsa/`.
 
 **Netlify or Vercel:** import this repository. There is no build command, and the publish directory is the root (`/`).
 
