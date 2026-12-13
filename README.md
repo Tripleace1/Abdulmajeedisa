@@ -61,4 +61,4 @@ python3 -m http.server 8000
 - [ ] Add X and Instagram URLs
 - [ ] Re-export the `vetkonect-home` and `versity-events` screenshots without the Figma toolbar
 - [x] Replace `isa-portrait.webp` with a higher-resolution photo (full-length version: `isa-portrait-full.webp`)
-- [ ] Update the CV PDF to match the site
+- [x] Update the CV PDF to match the site
